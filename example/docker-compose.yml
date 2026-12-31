@@ -1,8 +1,9 @@
 # The gateway behind Caddy, which gets and renews the certificate.
-# Run it from this folder: DOMAIN=mcp.example.com docker compose up -d --build
+# Run it from this folder: DOMAIN=mcp.example.com docker compose up -d
 services:
   gateway:
-    build: ..
+    image: ghcr.io/swayam5342/plugit-gateway:v0.1.0
+    build: .. # only with --build: runs your copy of the source
     restart: unless-stopped
     read_only: true
     cap_drop: [ALL]

@@ -79,7 +79,7 @@
 
 ### Option A: Docker Compose (Recommended)
 
-This runs the gateway behind Caddy, which handles HTTPS. The example config serves three tools from the public Petstore demo.
+This runs the published image, `ghcr.io/swayam5342/plugit-gateway`, behind Caddy, which handles HTTPS. The example config serves three tools from the public Petstore demo.
 
 **1. Clone and set the variables**
 
@@ -101,10 +101,13 @@ It prints the key once, and an entry with the key's hash. Put that hash in `conf
 **3. Start it**
 
 ```bash
-docker compose up -d --build
+docker compose up -d
 curl https://$DOMAIN/healthz
 # ok
 ```
+
+> [!TIP]
+> To move to another version, change the image tag in `docker-compose.yml`. To run your own changes instead, build from source with `docker compose up -d --build`.
 
 > [!NOTE]
 > The example uses `confirm-writes`, and Petstore is a shared public demo: a write you confirm is really sent.
