@@ -107,7 +107,7 @@ curl https://$DOMAIN/healthz
 ```
 
 > [!TIP]
-> To move to another version, change the image tag in `docker-compose.yml`. To run your own changes instead, build from source with `docker compose up -d --build`.
+> To move to another version, change the image tag in `docker-compose.yml`. To run your own changes instead, run `docker build -t plugit-gateway ..` and set `image: plugit-gateway`.
 
 > [!NOTE]
 > The example uses `confirm-writes`, and Petstore is a shared public demo: a write you confirm is really sent.
