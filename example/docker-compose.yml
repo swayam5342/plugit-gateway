@@ -1,0 +1,27 @@
+# The gateway behind Caddy, which gets and renews the certificate.
+# Run it from this folder: DOMAIN=mcp.example.com docker compose up -d --build
+services:
+  gateway:
+    build: ..
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ./config:/config:ro
+    environment:
+      PETSTORE_TOKEN: ${PETSTORE_TOKEN:?set the upstream token}
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN:?set the domain that points at this machine}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [gateway]
+
+volumes:
+  caddy_data:

@@ -1,0 +1,25 @@
+{
+  "listen": "127.0.0.1:8080",
+  "admin_listen": "127.0.0.1:9090",
+  "keys": [
+    {
+      "name": "alice-laptop",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "tenants": ["petstore"]
+    }
+  ],
+  "tenants": {
+    "petstore": {
+      "spec": "https://petstore3.swagger.io/api/v3/openapi.json",
+      "endpoint": "https://petstore3.swagger.io/api/v3",
+      "mode": "confirm-writes",
+      "rate_limit": "60/min",
+      "credential": {"type": "bearer", "env": "PETSTORE_TOKEN"},
+      "tools": {
+        "GET /pet/findByStatus": {"name": "find_pets", "description": "List pets by status.", "response_fields": ["[*].id", "[*].name"]},
+        "GET /pet/{petId}": {"name": "get_pet"},
+        "POST /pet": {"name": "add_pet", "rate_limit": "5/min"}
+      }
+    }
+  }
+}

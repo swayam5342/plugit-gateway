@@ -1,0 +1,6 @@
+/plugit-gateway
+*.exe
+/gateway.json
+/secrets/
+/.superpowers/
+CLAUDE.md
